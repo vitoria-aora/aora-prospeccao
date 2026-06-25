@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abrindo o Claude…</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 32rem; margin: 4rem auto; padding: 0 1.5rem; color: #1a1a1a; line-height: 1.5; }
+    a { color: #5a3df5; }
+  </style>
+</head>
+<body>
+  <h2>Abrindo o Claude…</h2>
+  <p id="status">Redirecionando para o Claude Desktop…</p>
+  <p>Se não abrir automaticamente, <a id="manual" href="#">clique aqui</a>.</p>
+  <script>
+    (function () {
+      // Lê o prompt vindo do link do Notion (q) e rebate para o deep link do Claude Desktop.
+      var q = new URLSearchParams(window.location.search).get('q') || '';
+      var deepLink = 'claude://cowork/new?q=' + encodeURIComponent(q);
+      var manual = document.getElementById('manual');
+      manual.href = deepLink;
+      // Redireciona automaticamente.
+      window.location.replace(deepLink);
+      // Fallback de UX caso o replace não dispare o handler.
+      setTimeout(function () {
+        document.getElementById('status').textContent = 'Se a janela do Claude não abriu, use o link abaixo.';
+      }, 1500);
+    })();
+  </script>
+</body>
+</html>
